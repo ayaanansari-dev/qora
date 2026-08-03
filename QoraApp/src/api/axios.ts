@@ -2,7 +2,7 @@ import axios from "axios";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 
 const api = axios.create({
-  baseURL: "http://10.127.14.13:3000/api", // Android Emulator
+  baseURL: "https://qora-1mqf.onrender.com/api", // Android Emulator
   timeout: 10000,
 });
 

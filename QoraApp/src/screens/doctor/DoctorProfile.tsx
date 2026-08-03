@@ -39,7 +39,10 @@ setPhone(response.data.data.phone || "");
 setExperience(String(response.data.data.experience || ""));
 setSpecialization(response.data.data.specialization);
         console.log("Doctor Profile:", response.data);
-      } catch (error) {
+      } catch (error:any) {
+        console.log(error.response?.status);
+  console.log(error.response?.data);
+  console.log(error.config?.url);
         console.error("Error fetching doctor profile:", error);
       }
     };

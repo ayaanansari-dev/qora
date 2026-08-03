@@ -1,6 +1,42 @@
 # QORA - Doctor Appointment Booking System
 
-A full-stack Doctor Appointment Booking System built with **Node.js, Express, MySQL, Sequelize, JWT Authentication**, and **React Native (TypeScript)**.
+A full-stack **Doctor Appointment Booking System** built using **Node.js**, **Express.js**, **MySQL**, **Sequelize ORM**, **JWT Authentication**, and **React Native (TypeScript)**.
+
+---
+
+# Repository
+
+GitHub Repository
+
+**https://github.com/ayaanansari-dev/qora**
+
+---
+
+# Live Backend
+
+**https://qora-1mqf.onrender.com**
+
+---
+
+# Tech Stack
+
+## Backend
+
+- Node.js
+- Express.js
+- MySQL
+- Sequelize ORM
+- JWT Authentication
+- bcrypt
+- Joi Validation
+
+## Mobile Application
+
+- React Native
+- TypeScript
+- React Navigation
+- Axios
+- AsyncStorage
 
 ---
 
@@ -8,9 +44,8 @@ A full-stack Doctor Appointment Booking System built with **Node.js, Express, My
 
 ## Authentication
 
-- Doctor Registration
-- Patient Registration
-- Login
+- Doctor Login
+- Patient Login
 - JWT Authentication
 - Role-based Authorization
 - Auto Login using AsyncStorage
@@ -18,7 +53,7 @@ A full-stack Doctor Appointment Booking System built with **Node.js, Express, My
 
 ---
 
-# Doctor Features
+# Doctor Module
 
 ## Profile
 
@@ -28,23 +63,23 @@ A full-stack Doctor Appointment Booking System built with **Node.js, Express, My
 ## Availability Management
 
 - Create Availability Slot
-- View Slots
-- Update Slot
-- Delete Slot
+- View Availability Slots
+- Update Availability Slot
+- Delete Availability Slot
 
 ## Appointments
 
-- View Patient Appointments
+- View Booked Appointments
 - Infinite Scrolling
-- Pull to Refresh
+- Pull-to-Refresh
 
 ---
 
-# Patient Features
+# Patient Module
 
 ## Doctor Search
 
-- Search by Name
+- Search by Doctor Name
 - Filter by Specialization
 - Filter by Available Date
 - Pagination
@@ -52,7 +87,7 @@ A full-stack Doctor Appointment Booking System built with **Node.js, Express, My
 
 ## Doctor Details
 
-- View Doctor Profile
+- View Doctor Information
 - View Available Slots
 
 ## Appointment
@@ -68,74 +103,57 @@ A full-stack Doctor Appointment Booking System built with **Node.js, Express, My
 
 ---
 
-# Tech Stack
-
-## Backend
-
-- Node.js
-- Express.js
-- Sequelize ORM
-- MySQL
-- JWT
-- bcrypt
-- Joi Validation
-
-## Frontend
-
-- React Native
-- TypeScript
-- React Navigation
-- Axios
-- AsyncStorage
-
----
-
 # Project Structure
 
 ```
-backend/
+QORA
 │
-├── src
-│   ├── config
-│   ├── controllers
-│   ├── middleware
-│   ├── models
-│   ├── routes
-│   ├── services
-│   ├── validations
-│   ├── utils
-│   ├── app.js
-│   └── server.js
-│
-└── package.json
-```
-
-```
-QoraApp/
-│
-├── src
-│   ├── api
-│   ├── components
-│   ├── constants
-│   ├── context
-│   ├── navigation
-│   ├── screens
+├── backend
+│   ├── src
+│   │   ├── config
+│   │   ├── controllers
+│   │   ├── middleware
+│   │   ├── models
+│   │   ├── routes
+│   │   ├── services
+│   │   ├── validators
+│   │   ├── seeders
+│   │   ├── utils
+│   │   ├── app.js
+│   │   └── server.js
 │   │
-│   ├── doctor
-│   └── patient
+│   ├── package.json
+│   └── README.md
 │
-└── App.tsx
+├── QoraApp
+│   ├── src
+│   │   ├── api
+│   │   ├── constants
+│   │   ├── context
+│   │   ├── navigation
+│   │   └── screens
+│   │
+│   ├── package.json
+│   └── README.md
+│
+└── README.md
 ```
 
 ---
 
-# Backend Installation
+# Backend Setup
+
+Clone the repository
 
 ```bash
-git clone <repository>
+git clone https://github.com/ayaanansari-dev/qora.git
 
-cd backend
+cd qora/backend
+```
 
+Install dependencies
+
+```bash
 npm install
 ```
 
@@ -144,20 +162,16 @@ Create `.env`
 ```env
 PORT=5000
 
-DB_HOST=
+DB_HOST=your_database_host
+DB_PORT=3306
+DB_NAME=your_database_name
+DB_USER=your_database_username
+DB_PASSWORD=your_database_password
 
-DB_PORT=
-
-DB_NAME=
-
-DB_USER=
-
-DB_PASSWORD=
-
-JWT_SECRET=
+JWT_SECRET=your_secret_key
 ```
 
-Run
+Run the backend
 
 ```bash
 npm run dev
@@ -165,7 +179,39 @@ npm run dev
 
 ---
 
-# React Native Installation
+# Database Setup
+
+1. Create a MySQL database.
+
+2. Update the `.env` file with your database credentials.
+
+3. Install dependencies.
+
+```bash
+npm install
+```
+
+4. Start the backend.
+
+```bash
+npm run dev
+```
+
+---
+
+# Seed Execution
+
+Run the database seeders.
+
+```bash
+node src/seeders/index.js
+```
+
+This generates the sample Doctor and Patient records required for testing.
+
+---
+
+# React Native Setup
 
 ```bash
 cd QoraApp
@@ -173,13 +219,13 @@ cd QoraApp
 npm install
 ```
 
-Android
+Run Android
 
 ```bash
 npx react-native run-android
 ```
 
-iOS
+Run iOS
 
 ```bash
 npx react-native run-ios
@@ -187,25 +233,68 @@ npx react-native run-ios
 
 ---
 
+# Test Login Credentials
+
+## Doctor
+
+Email
+
+```
+doctor1@qora.com
+```
+
+Password
+
+```
+password123
+```
+
+---
+
+## Patient
+
+Email
+
+```
+patient1@qora.com
+```
+
+Password
+
+```
+password123
+```
+
+
+---
+
 # API Endpoints
 
 ## Authentication
 
-| Method | Endpoint | Access |
-|----------|----------------------|---------|
-| POST | /api/auth/register | Public |
-| POST | /api/auth/login | Public |
+| Method | Endpoint |
+|----------|--------------------------|
+| POST | /api/auth/login |
 
 ---
 
 ## Doctor
 
 | Method | Endpoint |
-|----------|------------------------------|
+|----------|-----------------------------|
 | GET | /api/doctors/profile |
 | PUT | /api/doctors/profile |
 | GET | /api/doctors/search |
 | GET | /api/doctors/:id |
+
+---
+
+## Patient
+
+| Method | Endpoint |
+|----------|------------------------------|
+| GET | /api/patients/profile |
+| PUT | /api/patients/profile |
 
 ---
 
@@ -231,18 +320,9 @@ npx react-native run-ios
 
 ---
 
-## Patient
-
-| Method | Endpoint |
-|----------|------------------------------|
-| GET | /api/patients/profile |
-| PUT | /api/patients/profile |
-
----
-
 # Authentication
 
-All protected APIs require:
+All protected endpoints require
 
 ```
 Authorization: Bearer <JWT_TOKEN>
@@ -252,23 +332,25 @@ Authorization: Bearer <JWT_TOKEN>
 
 # Validation
 
-The backend validates requests using Joi.
+Implemented using **Joi**.
 
-Examples include:
+Validation includes
 
 - Email
 - Password
-- Phone
-- Availability Slots
-- Appointment Requests
+- Phone Number
+- Availability Slot
+- Appointment Booking
+- Route Parameters
+- Query Parameters
 
 ---
 
 # Error Handling
 
-Centralized Error Middleware
+Centralized error middleware returns meaningful responses.
 
-Example response
+Example
 
 ```json
 {
@@ -279,16 +361,14 @@ Example response
 
 ---
 
-# Logging
+# Request Logging
 
-Every incoming request is logged.
+Every API request is logged.
 
 Example
 
 ```
 GET /api/doctors/profile
-
-POST /api/appointments
 
 Status: 200
 
@@ -301,51 +381,36 @@ Time: 42 ms
 
 Supported APIs
 
-```
-GET /api/doctors/search
+- Doctor Search
+- Availability
+- Doctor Appointments
+- Patient Appointments
 
-GET /api/appointments/doctor
-
-GET /api/appointments/patient
-
-GET /api/availability
-```
-
-Query Parameters
+Example
 
 ```
-?page=1
-
-?limit=10
+?page=1&limit=10
 ```
 
 ---
 
 # Doctor Search
 
-Supports
+Supports filtering by
 
-```
-name
-
-specialization
-
-availableDate
-
-page
-
-limit
-```
+- Doctor Name
+- Specialization
+- Available Date
 
 Example
 
 ```
-/api/doctors/search?name=John&specialization=Cardiologist&availableDate=2026-08-10&page=1&limit=10
+GET /api/doctors/search?name=John&specialization=Cardiologist&availableDate=2026-08-10&page=1&limit=10
 ```
 
 ---
 
-# Frontend Features
+# React Native Features
 
 ## Doctor
 
@@ -354,8 +419,8 @@ Example
 - Update Profile
 - Availability CRUD
 - Appointment List
-- Infinite Scroll
-- Pull to Refresh
+- Infinite Scrolling
+- Pull-to-Refresh
 
 ## Patient
 
@@ -364,32 +429,50 @@ Example
 - Search Doctors
 - Filters
 - Pagination
+- Infinite Scrolling
 - Doctor Details
 - Book Appointment
-- Appointment History
 - Cancel Appointment
+- Appointment History
 - Update Profile
+
+---
+
+# API Documentation
+
+Postman Collection
+
+```
+backend/My Collection.postman_collection.json
+```
+
+---
+
+# Android APK
+
+The Android APK is attached with the submission email for testing.
 
 ---
 
 # Security
 
-- Password Hashing using bcrypt
 - JWT Authentication
+- Password Hashing (bcrypt)
 - Protected Routes
-- Role Based Access
+- Role-Based Authorization
 - Request Validation
+- Centralized Error Handling
 
 ---
 
 # Assumptions
 
-- One appointment per availability slot.
+- One appointment can be booked for one availability slot.
 - Doctors cannot create duplicate availability slots.
 - Only available slots can be booked.
-- Cancelled appointments remain in history.
-- Patients can only cancel their own appointments.
-- Doctors can only manage their own availability.
+- Cancelled appointments remain in appointment history.
+- Patients can only manage their own appointments.
+- Doctors can only manage their own availability slots.
 
 ---
 
@@ -398,8 +481,8 @@ Example
 - Push Notifications
 - Email Notifications
 - Calendar Integration
-- Profile Images
-- Ratings & Reviews
+- Profile Pictures
+- Doctor Ratings & Reviews
 - Real-time Appointment Updates
 - Forgot Password
 - OTP Verification
@@ -408,6 +491,8 @@ Example
 
 # Author
 
-Mohd Ayaan Ansari
+**Mohd Ayaan Ansari**
 
-```
+Email: ayaan.it12@gmail.com
+
+GitHub: https://github.com/ayaanansari-dev

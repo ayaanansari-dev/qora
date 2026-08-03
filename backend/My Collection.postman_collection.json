@@ -1,0 +1,797 @@
+{
+  "info": {
+    "_postman_id": "851e3bbb-8c7d-43d8-88f4-52c4c3583d93",
+    "name": "My Collection Copy",
+    "description": "### Welcome to Postman! This is your first collection. \n\nCollections are your starting point for building and testing APIs. You can use this one to:\n\n\u2022 Group related requests\n\u2022 Test your API in real-world scenarios\n\u2022 Document and share your requests\n\nUpdate the name and overview whenever you\u2019re ready to make it yours.\n\n[Learn more about Postman Collections.](https://learning.postman.com/docs/collections/collections-overview/)",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "57076100",
+    "_collection_link": "https://go.postman.co/collection/57076100-851e3bbb-8c7d-43d8-88f4-52c4c3583d93?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "Login Doctor",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status 200\", ()=> pm.response.to.have.status(200));",
+              "const json = pm.response.json();",
+              "pm.test(\"Response has success\", ()=> pm.expect(json.success).to.eql(true));",
+              "pm.test(\"Response time < 2000ms\", ()=> pm.expect(pm.response.responseTime).to.be.below(2000));",
+              "pm.test(\"JSON response\", ()=> pm.response.to.be.json);",
+              "pm.environment.set(\"DocToken\",json.data.token);",
+              "pm.environment.set(\"doctorId\",json.data.doctor.id);",
+              "pm.test(\"Token exists\",()=>pm.expect(json.data.token).to.exist);"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n    \"email\":\"doctor1@qora.com\",\n    \"password\":\"password123\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseURL}}/api/auth/doctor/login",
+          "host": [
+            "{{baseURL}}"
+          ],
+          "path": [
+            "api",
+            "auth",
+            "doctor",
+            "login"
+          ]
+        },
+        "description": "This is a GET request and it is used to \"get\" data from an endpoint. There is no request body for a GET request, but you can use query parameters to help specify the resource you want data on (e.g., in this request, we have `id=1`).\n\nA successful GET response will have a `200 OK` status, and should include some kind of response body - for example, HTML web content or JSON data."
+      },
+      "response": []
+    },
+    {
+      "name": "LogIn Patient",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status 200\", ()=> pm.response.to.have.status(200));",
+              "const json = pm.response.json();",
+              "pm.test(\"Response has success\", ()=> pm.expect(json.success).to.eql(true));",
+              "pm.test(\"Response time < 2000ms\", ()=> pm.expect(pm.response.responseTime).to.be.below(2000));",
+              "pm.test(\"JSON response\", ()=> pm.response.to.be.json);",
+              "pm.environment.set(\"patToken\",json.data.token);",
+              "pm.environment.set(\"patientId\",json.data.patient.id);"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n    \"email\":\"patient1@qora.com\",\n    \"password\":\"password123\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseURL}}/api/auth/patient/login",
+          "host": [
+            "{{baseURL}}"
+          ],
+          "path": [
+            "api",
+            "auth",
+            "patient",
+            "login"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Create Slot",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status 201\", ()=> pm.response.to.have.status(201));",
+              "const json = pm.response.json();",
+              "pm.test(\"Response has success\", ()=> pm.expect(json.success).to.eql(true));",
+              "pm.test(\"Response time < 2000ms\", ()=> pm.expect(pm.response.responseTime).to.be.below(2000));",
+              "pm.test(\"JSON response\", ()=> pm.response.to.be.json);",
+              "pm.environment.set(\"slotId\",json.data.data ? json.data.data.id : json.data.id);"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{DocToken}}",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n    \"date\":\"2026-08-05\",\n    \"startTime\":\"10:00:00\",\n    \"endTime\":\"10:15:00\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseURL}}/api/availability",
+          "host": [
+            "{{baseURL}}"
+          ],
+          "path": [
+            "api",
+            "availability"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Book Appointment",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status 201\", ()=> pm.response.to.have.status(201));",
+              "const json = pm.response.json();",
+              "pm.test(\"Response has success\", ()=> pm.expect(json.success).to.eql(true));",
+              "pm.test(\"Response time < 2000ms\", ()=> pm.expect(pm.response.responseTime).to.be.below(2000));",
+              "pm.test(\"JSON response\", ()=> pm.response.to.be.json);",
+              "pm.environment.set(\"appointmentId\",json.data.data ? json.data.data.id : json.data.id);"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{patToken}}",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"availabilitySlotId\": {{slotId}}}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseURL}}/api/appointments",
+          "host": [
+            "{{baseURL}}"
+          ],
+          "path": [
+            "api",
+            "appointments"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Cancel  appointment",
+      "request": {
+        "method": "PATCH",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{patToken}}",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "{{baseURL}}/api/appointments/{{appointmentId}}/cancel",
+          "host": [
+            "{{baseURL}}"
+          ],
+          "path": [
+            "api",
+            "appointments",
+            "{{appointmentId}}",
+            "cancel"
+          ]
+        }
+      },
+      "response": [],
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status 200\", ()=> pm.response.to.have.status(200));",
+              "const json = pm.response.json();",
+              "pm.test(\"Response has success\", ()=> pm.expect(json.success).to.eql(true));",
+              "pm.test(\"Response time < 2000ms\", ()=> pm.expect(pm.response.responseTime).to.be.below(2000));",
+              "pm.test(\"JSON response\", ()=> pm.response.to.be.json);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Pat appointments",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{patToken}}",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "{{baseURL}}/api/appointments/patient?page=1&limit=10",
+          "host": [
+            "{{baseURL}}"
+          ],
+          "path": [
+            "api",
+            "appointments",
+            "patient"
+          ],
+          "query": [
+            {
+              "key": "page",
+              "value": "1",
+              "type": "text"
+            },
+            {
+              "key": "limit",
+              "value": "10",
+              "type": "text"
+            }
+          ]
+        }
+      },
+      "response": [],
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status 200\", ()=> pm.response.to.have.status(200));",
+              "const json = pm.response.json();",
+              "pm.test(\"Response has success\", ()=> pm.expect(json.success).to.eql(true));",
+              "pm.test(\"Response time < 2000ms\", ()=> pm.expect(pm.response.responseTime).to.be.below(2000));",
+              "pm.test(\"JSON response\", ()=> pm.response.to.be.json);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Doc Appointments",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{DocToken}}",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "{{baseURL}}/api/appointments/doctor?page=1&limit=10",
+          "host": [
+            "{{baseURL}}"
+          ],
+          "path": [
+            "api",
+            "appointments",
+            "doctor"
+          ],
+          "query": [
+            {
+              "key": "page",
+              "value": "1"
+            },
+            {
+              "key": "limit",
+              "value": "10"
+            }
+          ]
+        }
+      },
+      "response": [],
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status 200\", ()=> pm.response.to.have.status(200));",
+              "const json = pm.response.json();",
+              "pm.test(\"Response has success\", ()=> pm.expect(json.success).to.eql(true));",
+              "pm.test(\"Response time < 2000ms\", ()=> pm.expect(pm.response.responseTime).to.be.below(2000));",
+              "pm.test(\"JSON response\", ()=> pm.response.to.be.json);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Get Slots",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{DocToken}}",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "{{baseURL}}/api/availability?page=1&limit=10",
+          "host": [
+            "{{baseURL}}"
+          ],
+          "path": [
+            "api",
+            "availability"
+          ],
+          "query": [
+            {
+              "key": "page",
+              "value": "1"
+            },
+            {
+              "key": "limit",
+              "value": "10"
+            }
+          ]
+        }
+      },
+      "response": [],
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status 200\", ()=> pm.response.to.have.status(200));",
+              "const json = pm.response.json();",
+              "pm.test(\"Response has success\", ()=> pm.expect(json.success).to.eql(true));",
+              "pm.test(\"Response time < 2000ms\", ()=> pm.expect(pm.response.responseTime).to.be.below(2000));",
+              "pm.test(\"JSON response\", ()=> pm.response.to.be.json);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Update Slot",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{DocToken}}",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n    \"date\":\"2026-08-05\",\n    \"startTime\":\"11:00:00\",\n    \"endTime\":\"11:15:00\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseURL}}/api/availability/{{slotId}}",
+          "host": [
+            "{{baseURL}}"
+          ],
+          "path": [
+            "api",
+            "availability",
+            "{{slotId}}"
+          ]
+        }
+      },
+      "response": [],
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status 200\", ()=> pm.response.to.have.status(200));",
+              "const json = pm.response.json();",
+              "pm.test(\"Response has success\", ()=> pm.expect(json.success).to.eql(true));",
+              "pm.test(\"Response time < 2000ms\", ()=> pm.expect(pm.response.responseTime).to.be.below(2000));",
+              "pm.test(\"JSON response\", ()=> pm.response.to.be.json);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Delete Slot",
+      "request": {
+        "method": "DELETE",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{DocToken}}",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "{{baseURL}}/api/availability/{{slotId}}",
+          "host": [
+            "{{baseURL}}"
+          ],
+          "path": [
+            "api",
+            "availability",
+            "{{slotId}}"
+          ]
+        }
+      },
+      "response": [],
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status 200\", ()=> pm.response.to.have.status(200));",
+              "const json = pm.response.json();",
+              "pm.test(\"Response has success\", ()=> pm.expect(json.success).to.eql(true));",
+              "pm.test(\"Response time < 2000ms\", ()=> pm.expect(pm.response.responseTime).to.be.below(2000));",
+              "pm.test(\"JSON response\", ()=> pm.response.to.be.json);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Get Doc Profile",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{DocToken}}",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "{{baseURL}}/api/doctors/profile",
+          "host": [
+            "{{baseURL}}"
+          ],
+          "path": [
+            "api",
+            "doctors",
+            "profile"
+          ]
+        }
+      },
+      "response": [],
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status 200\", ()=> pm.response.to.have.status(200));",
+              "const json = pm.response.json();",
+              "pm.test(\"Response has success\", ()=> pm.expect(json.success).to.eql(true));",
+              "pm.test(\"Response time < 2000ms\", ()=> pm.expect(pm.response.responseTime).to.be.below(2000));",
+              "pm.test(\"JSON response\", ()=> pm.response.to.be.json);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Update Doc Profile",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{DocToken}}",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\":\"Dr John\",\n  \"phone\":\"9876543220\",\n  \"specialization\":\"Cardiologist\",\n  \"experience\":10\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseURL}}/api/doctors/profile",
+          "host": [
+            "{{baseURL}}"
+          ],
+          "path": [
+            "api",
+            "doctors",
+            "profile"
+          ]
+        }
+      },
+      "response": [],
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status 200\", ()=> pm.response.to.have.status(200));",
+              "const json = pm.response.json();",
+              "pm.test(\"Response has success\", ()=> pm.expect(json.success).to.eql(true));",
+              "pm.test(\"Response time < 2000ms\", ()=> pm.expect(pm.response.responseTime).to.be.below(2000));",
+              "pm.test(\"JSON response\", ()=> pm.response.to.be.json);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Search Doctors",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{patToken}}",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "{{baseURL}}/api/doctors/search?name=john&specialization=Cardiologist&availableDate=2026-08-10&page=1&limit=1",
+          "host": [
+            "{{baseURL}}"
+          ],
+          "path": [
+            "api",
+            "doctors",
+            "search"
+          ],
+          "query": [
+            {
+              "key": "name",
+              "value": "john"
+            },
+            {
+              "key": "specialization",
+              "value": "Cardiologist"
+            },
+            {
+              "key": "availableDate",
+              "value": "2026-08-10"
+            },
+            {
+              "key": "page",
+              "value": "1"
+            },
+            {
+              "key": "limit",
+              "value": "1"
+            }
+          ]
+        }
+      },
+      "response": [],
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status 200\", ()=> pm.response.to.have.status(200));",
+              "const json = pm.response.json();",
+              "pm.test(\"Response has success\", ()=> pm.expect(json.success).to.eql(true));",
+              "pm.test(\"Response time < 2000ms\", ()=> pm.expect(pm.response.responseTime).to.be.below(2000));",
+              "pm.test(\"JSON response\", ()=> pm.response.to.be.json);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Get Doc Details",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{patToken}}",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "{{baseURL}}/api/doctors/{{doctorId}}",
+          "host": [
+            "{{baseURL}}"
+          ],
+          "path": [
+            "api",
+            "doctors",
+            "{{doctorId}}"
+          ]
+        }
+      },
+      "response": [],
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status 200\", ()=> pm.response.to.have.status(200));",
+              "const json = pm.response.json();",
+              "pm.test(\"Response has success\", ()=> pm.expect(json.success).to.eql(true));",
+              "pm.test(\"Response time < 2000ms\", ()=> pm.expect(pm.response.responseTime).to.be.below(2000));",
+              "pm.test(\"JSON response\", ()=> pm.response.to.be.json);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Get pat Profile",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{patToken}}",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "{{baseURL}}/api/patients/profile",
+          "host": [
+            "{{baseURL}}"
+          ],
+          "path": [
+            "api",
+            "patients",
+            "profile"
+          ]
+        }
+      },
+      "response": [],
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status 200\", ()=> pm.response.to.have.status(200));",
+              "const json = pm.response.json();",
+              "pm.test(\"Response has success\", ()=> pm.expect(json.success).to.eql(true));",
+              "pm.test(\"Response time < 2000ms\", ()=> pm.expect(pm.response.responseTime).to.be.below(2000));",
+              "pm.test(\"JSON response\", ()=> pm.response.to.be.json);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Update Pat Profile",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{patToken}}",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"John Doe\",\n  \"gender\": \"Male\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseURL}}/api/patients/profile",
+          "host": [
+            "{{baseURL}}"
+          ],
+          "path": [
+            "api",
+            "patients",
+            "profile"
+          ]
+        }
+      },
+      "response": [],
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status 200\", ()=> pm.response.to.have.status(200));",
+              "const json = pm.response.json();",
+              "pm.test(\"Response has success\", ()=> pm.expect(json.success).to.eql(true));",
+              "pm.test(\"Response time < 2000ms\", ()=> pm.expect(pm.response.responseTime).to.be.below(2000));",
+              "pm.test(\"JSON response\", ()=> pm.response.to.be.json);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Unauthorized Access",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status 401\", ()=> pm.response.to.have.status(401));",
+              "const json=pm.response.json();",
+              "pm.test(\"Unauthorized\",()=>pm.expect(json.success).to.eql(false));"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseURL}}/api/doctors/profile",
+          "host": [
+            "{{baseURL}}"
+          ],
+          "path": [
+            "api",
+            "doctors",
+            "profile"
+          ]
+        }
+      },
+      "response": []
+    }
+  ]
+}
